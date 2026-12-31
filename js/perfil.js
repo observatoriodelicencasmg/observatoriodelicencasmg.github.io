@@ -10,6 +10,7 @@ const PERFIS = {
 const existe = {tipo: l => l.tipo >= 0, classe: l => l.classe > 0};
 const curto = (perfil, valor) => PERFIS[perfil].itens.find(item => item.valor === valor).curto;
 let somaPor = "tipo";
+const aVista = {tipo: PERFIS.tipo.itens[0].valor, classe: PERFIS.classe.itens[0].valor};  // o cartão à vista em cada bloco
 
 // "Zona da Mata (23,1%)"; no empate, não escolhe
 function lider(linhas, chave, nome) {
@@ -62,19 +63,21 @@ function montarCartao(item, linhas, todas) {
   const mapa = criar("canvas"), porMunicipio = contar(linhas, l => l.municipios), [primeiro, segundo] = maiores(porMunicipio);
   mapa.setAttribute("role", "img");
   mapa.setAttribute("aria-label", `Mapa: ${item.nome}, em ${plural(porMunicipio.size, "município", "municípios")}`);
-  cartao.append(mapa);
+  const lado = criar("div"), corpo = criar("div", "", "corpo");
+  corpo.append(mapa, lado);
+  cartao.append(corpo);
   const empate = !primeiro || segundo && segundo[1] === primeiro[1];
-  cartao.append(criar("p", empate ? "" : `Mais licenças: ${LISTAS.municipios[primeiro[0]]} (${numero(primeiro[1])})`, "nota"));
+  lado.append(criar("p", empate ? "" : `Mais licenças: ${LISTAS.municipios[primeiro[0]]} (${numero(primeiro[1])})`, "nota"));
 
   const anos = criar("div", "", "mini"), porAno = contar(linhas, l => l.ano), maximo = Math.max(...porAno.values());
   anos.append(...LISTAS.anos.map(ano => {
     const coluna = criar("span"), barra = criar("i"), quantas = porAno.get(ano) || 0;
-    barra.style.height = `${quantas ? Math.max(1, 46 * quantas / maximo) : 0}px`;
+    barra.style.height = `${quantas ? Math.max(1, 90 * quantas / maximo) : 0}px`;
     coluna.append(criar("b", quantas === maximo ? numero(quantas) : ""), barra, criar("small", ano % 100));
     comDica(coluna, `${ano}: ${licencas(quantas)}`);
     return coluna;
   }));
-  cartao.append(anos);
+  lado.append(anos);
 
   const lista = criar("ol");
   lista.tabIndex = 0;  // para rolar também pelo teclado
@@ -85,18 +88,18 @@ function montarCartao(item, linhas, todas) {
     comDica(linha, `${RESUMO.codigos[codigo][0]}: ${RESUMO.codigos[codigo][1]}\n${licencas(quantas)}`);
     return linha;
   }));
-  if (lista.children.length) cartao.append(criar("h4", "Principais atividades"), lista);
+  if (lista.children.length) lado.append(criar("h4", "Principais atividades"), lista);
   return [cartao, mapa, porMunicipio];
 }
-function desenharCartoes(id, linhas) {
-  const perfil = PERFIS[id], todas = somar(linhas);
-  const cartoes = perfil.itens.map(item => montarCartao(item, linhas.filter(l => l[id] === item.valor), todas));
-  el(perfil.cartoes).replaceChildren(...cartoes.map(([cartao]) => cartao));
-  for (const [, mapa, total] of cartoes) if (mapa) pintar(mapa, total);
+function desenharCartao(id, linhas = linhasDoPerfil(id)) {
+  const perfil = PERFIS[id], item = perfil.itens.find(item => item.valor === aVista[id]);
+  const [cartao, mapa, total] = montarCartao(item, linhas.filter(l => l[id] === item.valor), somar(linhas));
+  el(perfil.cartoes).replaceChildren(cartao);
+  if (mapa) pintar(mapa, total);
   // três atividades à vista; as outras aparecem ao rolar
-  const alturas = [...el(perfil.cartoes).querySelectorAll("ol")].filter(lista => lista.children.length > 3)
-    .map(lista => [lista, lista.children[3].getBoundingClientRect().top - lista.getBoundingClientRect().top]);
-  for (const [lista, altura] of alturas) lista.style.height = `${altura}px`;
+  const lista = cartao.querySelector("ol");
+  if (lista?.children.length > 3) lista.style.height = `${lista.children[3].getBoundingClientRect().top - lista.getBoundingClientRect().top}px`;
+  for (const botao of el(`escolher-${id}`).children) botao.setAttribute("aria-pressed", botao.dataset.valor === String(item.valor));
 }
 
 function desenharCombinacao() {
@@ -115,16 +118,26 @@ function desenharCombinacao() {
   for (const botao of el("alternar-soma").children) botao.setAttribute("aria-pressed", botao.dataset.por === somaPor);
 }
 
+function linhasDoPerfil(id) { return filtrar(LINHAS, PERFIS[id].ignora).filter(existe[id]); }
 function desenharPerfis() {
   for (const id of ["tipo", "classe"]) {
-    const linhas = filtrar(LINHAS, PERFIS[id].ignora).filter(existe[id]);
+    const linhas = linhasDoPerfil(id);
     desenharTabela(id, linhas);
-    desenharCartoes(id, linhas);
+    desenharCartao(id, linhas);
   }
   desenharCombinacao();
 }
 for (const legenda of document.querySelectorAll(".legenda-pequenos")) legenda.replaceChildren(...[[TONS.vazio, "nenhuma"], ...TONS.limites.map((limite, i) =>
   [TONS.cores[i], i + 1 < TONS.limites.length ? `${limite} a ${TONS.limites[i + 1] - 1}` : `${limite} ou mais`])].map(itemDaLegenda));
 for (const botao of el("alternar-soma").children) botao.onclick = () => { somaPor = botao.dataset.por; desenharCombinacao(); };
+for (const id of ["tipo", "classe"]) el(`escolher-${id}`).append(...PERFIS[id].itens.map(item => {
+  const botao = criar("button", item.curto);
+  botao.type = "button";
+  botao.dataset.valor = item.valor;
+  botao.setAttribute("aria-label", item.nome);
+  comDica(botao, item.nome);
+  botao.onclick = () => { aVista[id] = item.valor; desenharCartao(id); };
+  return botao;
+}));
 let espera;
 onresize = () => { clearTimeout(espera); espera = setTimeout(() => { desenharLugares(); desenharPerfis(); desenharEvolucao(); }, 200); };

@@ -1,15 +1,23 @@
 // Lista de licenças e, com #processo_{número} no endereço, a ficha de um processo
-const LINHAS = LICENCAS.linhas.map(([data, processo, nome, municipios, regional, classe, atividade, tipo, codigo, validade, eventos, decisao, fator, base, link]) => (
-  {data, processo, nome, municipios, regional, classe, atividade, tipo, codigo, validade, eventos, decisao, fator, base, link, ano: +data.slice(0, 4), grupo: LISTAS.grupoDoTipo[tipo]}));
+const LINHAS = LICENCAS.linhas.map(([data, processo, nome, municipios, regional, classe, atividade, tipo, codigo, validade, decisao, fator, base, link, edicoes, atos]) => (
+  {data, processo, nome, municipios, regional, classe, atividade, tipo, codigo, validade, decisao, fator, base, link, edicoes, atos, ano: +data.slice(0, 4), grupo: LISTAS.grupoDoTipo[tipo]}));
 const POR_PAGINA = 25;
 const ENDERECO = "#processo_";
 let pagina = 1;
 
 const locais = l => l.municipios.map(m => LISTAS.municipios[m]).join("; ");
+// Cada edição vem como [posição em LICENCAS.edicoes, página, código da publicação, ato]
+function descreverEdicao([posicao, pagina, codigo, ato]) {
+  const [data, n] = LICENCAS.edicoes[posicao];
+  return (ato ? `${ato}: ` : "") + [dataBr(data), n && `nº ${n}`, pagina && `página ${pagina}`].filter(Boolean).join(", ") + (codigo ? ` (código ${codigo})` : "");
+}
+const edicoesCurtas = l => l.edicoes.map(([posicao, pagina]) => descreverEdicao([posicao, pagina])).join("; ");
+const enderecoDaEdicao = ([posicao]) => LICENCAS.jornal + encodeURIComponent(JSON.stringify({dataPublicacaoSelecionada: `${LICENCAS.edicoes[posicao][0]}T03:00:00.000Z`}));
 const simples = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const COLUNAS = {
   "Data": l => dataBr(l.data), "Processo": l => l.processo, "Empreendimento": l => l.nome, "Município": locais,
   "Atividade": l => LISTAS.atividades[l.atividade] || "Não informada", "Classe": l => l.classe || "Não informada", "Tipo": l => LISTAS.tipos[l.tipo],
+  "Edição do diário": edicoesCurtas,
 };
 const campos = l => Object.values(COLUNAS).map(valor => valor(l));
 
@@ -67,14 +75,30 @@ function baixar() {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
+function listarEdicoes(edicoes) {
+  const lista = criar("ul", "", "edicoes");
+  lista.append(...edicoes.map(e => {
+    const item = criar("li"), link = criar("a", descreverEdicao(e));
+    link.href = enderecoDaEdicao(e);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    item.append(link);
+    return item;
+  }));
+  return lista;
+}
 function montarFicha(l) {
   const [codigo, atividade] = LICENCAS.codigos[l.codigo], ficha = criar("section"), lista = criar("dl");
   const itens = {
     "Empreendimento": l.nome, "Município": locais(l), "Regional": LISTAS.regionais[l.regional], "Publicada em": dataBr(l.data), "Tipo de licença": LISTAS.tipos[l.tipo], "Classe": l.classe,
     "Atividade principal": codigo && `${codigo}: ${atividade}`, "Fator locacional": l.fator, "Validade": l.validade, "Consulta de Decisões": LICENCAS.decisoes[l.decisao] || "Não encontrada",
-    "Atos posteriores no diário": l.eventos.replace(/\d{4}-\d\d-\d\d/g, dataBr) || "Nenhum encontrado", "Encontrada em": LICENCAS.bases[l.base],
+    "Edições do Diário Oficial": listarEdicoes(l.edicoes), "Outros atos deste processo no diário": l.atos.length ? listarEdicoes(l.atos) : "Nenhum encontrado", "Encontrada em": LICENCAS.bases[l.base],
   };
-  lista.append(...Object.entries(itens).flatMap(([nome, valor]) => [criar("dt", nome), criar("dd", valor || "Não informado")]));
+  lista.append(...Object.entries(itens).flatMap(([nome, valor]) => {
+    const dd = criar("dd", valor instanceof Node ? "" : valor || "Não informado");
+    if (valor instanceof Node) dd.append(valor);
+    return [criar("dt", nome), dd];
+  }));
   ficha.append(lista);
   if (l.link) {
     const link = criar("a", "Ver no SLA", "botao");
