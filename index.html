@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Licenças ambientais concedidas em Minas Gerais desde 2015: mapa, gráficos e lista para consulta.">
+<title>Observatório de Licenças Ambientais MG</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header>
+  <div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><nav class="principal" aria-label="Páginas"><a href="index.html" aria-current="page">Início</a><a href="licencas.html">Lista de licenças</a><a href="sobre.html">Sobre</a></nav></div>
+  <div class="largura abertura">
+    <h1 id="resumo" aria-live="polite"></h1>
+    <p>Licenças concedidas e publicadas no Diário Oficial até <span id="ate"></span>, conferidas com as bases do Sisema.</p>
+    <a class="botao" id="ver-lista" href="licencas.html">Ver a lista</a>
+  </div>
+</header>
+<div class="filtros"><div class="largura">
+  <label>Regional<select id="regional"></select></label>
+  <label>Município<select id="municipio"></select></label>
+  <label>Ano<select id="ano"></select></label>
+  <label>Classe<select id="classe"></select></label>
+  <label>Atividade<select id="atividade"></select></label>
+  <label>Tipo de licença<select id="tipo"></select></label>
+  <button id="limpar" type="button">Limpar</button>
+</div></div>
+<main class="largura painel">
+  <div class="numeros" id="numeros"></div>
+  <section class="com-mapa"><div class="cabeca"><h2>Onde estão as licenças</h2><div class="alternar" id="alternar"><button type="button" data-por="municipio">Por município</button><button type="button" data-por="regional">Por regional</button></div></div>
+    <svg id="mapa" role="img" aria-label="Mapa de Minas Gerais com o número de licenças"></svg>
+    <div class="legenda" id="legenda-mapa"></div><p class="nota" id="nota-mapa"></p></section>
+  <div class="lado">
+    <section><h2>Classe dos empreendimentos</h2><div class="pizza" id="pizza-classes"></div><p class="nota" id="sem-classe-pizza"></p></section>
+    <section><h2>Tipo de licenciamento</h2><div class="pizza" id="pizza-tipos"></div>
+      <p class="nota">LAC1 e LAC2 são concomitantes; LAT é o licenciamento trifásico. Uma licença corretiva com modalidade conhecida conta na modalidade. * Sem modalidade conhecida: todas as anteriores a 2018, quando LAC e LAT ainda não existiam, e parte das seguintes. <span id="sem-tipo"></span></p></section>
+  </div>
+  <section class="inteira"><div class="cabeca"><h2>Regionais e municípios, por tipo de atividade</h2><div class="alternar" id="alternar-barras"><button type="button" data-por="percentual">Percentual</button><button type="button" data-por="quantidade">Quantidade</button></div></div>
+    <div class="legenda" id="legenda-atividades"></div>
+    <div class="dupla"><div><h3>Regionais</h3><div class="barras" id="regionais"></div><p class="nota" id="sem-regional"></p></div>
+      <div><h3>Os dez municípios com mais licenças</h3><div class="barras" id="municipios"></div></div></div>
+    <p class="nota">Cada barra é dividida pela parte de cada tipo de atividade nela. Passe o mouse para ver os números. Em "Percentual", todas as barras têm o mesmo tamanho, para comparar as divisões.</p></section>
+  <section class="inteira"><h2>Licenças por ano e tipo</h2><div class="anos" id="anos"></div><div class="legenda" id="legenda-tipos"></div>
+    <p class="nota"><span id="nota-ano"></span> LAS é a Licença Ambiental Simplificada, criada pela norma que passou a valer em 2018.</p>
+    <h3 class="complemento">Complemento: AAF concedidas por ano</h3><div class="anos" id="anos-aaf"></div><p class="nota" id="sem-aaf"></p>
+    <p>Incluímos aqui as AAFs para indicar a evolução do tipo do licenciamento ao longo do tempo.</p>
+    <p class="nota">AAF é a Autorização Ambiental de Funcionamento, dada aos empreendimentos de menor impacto até 2018, quando a norma mudou e a LAS tomou o lugar dela. As AAF vêm só do Diário Oficial e não entram nos outros gráficos nem nos totais da página. Cada um dos dois gráficos tem a sua própria escala.</p></section>
+  <section><h2>Atividades</h2><div class="barras" id="atividades"></div><p class="nota" id="sem-atividade"></p></section>
+  <section><h2>Classes</h2><div class="barras" id="classes"></div><p class="nota">As classes vão de 1 a 6 e combinam o porte e o potencial poluidor da atividade. A classe 6 é a mais alta. <span id="sem-classe"></span></p></section>
+  <section class="inteira"><h2>O que cada regional licencia</h2><div class="rolagem"><table class="quadro"><thead id="quadro-titulos"></thead><tbody id="quadro"></tbody></table></div>
+    <p class="nota">Cada linha soma 100%, com arredondamento: a parte de cada atividade nas licenças da regional que têm a atividade informada.</p></section>
+  <div class="parte"><h2>Por tipo de atividade</h2><p>A norma estadual (DN Copam 217, de 2017) divide as atividades em oito tipos, de A a H. Aqui, o tipo F inclui os postos de combustíveis e o transporte de produtos perigosos, que aparecem separados na parte de cima.</p></div>
+  <section class="inteira"><h2>Estatísticas de cada tipo</h2><div class="rolagem"><table class="estatisticas" id="tabela-tipos"><thead></thead><tbody></tbody></table></div>
+    <p class="nota">Entre parênteses, a parte das licenças daquele tipo. As porcentagens consideram só as licenças em que a informação existe, menos a da regional, que conta também as sem regional identificada.</p></section>
+  <div class="inteira"><div class="legenda legenda-pequenos"></div><p class="nota">Licenças por município, na mesma escala em todos os mapas. Nos gráficos por ano, a altura é relativa ao maior ano de cada cartão, que traz o número.</p></div>
+  <div class="cartoes" id="cartoes-tipos"></div>
+  <section class="inteira"><div class="cabeca"><h2>Tipo e classe juntos</h2><div class="alternar" id="alternar-soma"><button type="button" data-por="tipo">Classes em cada tipo</button><button type="button" data-por="classe">Tipos em cada classe</button></div></div>
+    <div class="rolagem"><table class="quadro" id="combinacao"><thead></thead><tbody></tbody></table></div><p class="nota" id="nota-combinacao"></p></section>
+  <div class="parte"><h2>Por classe</h2><p>A classe vai de 1 a 6 e define a exigência do licenciamento. As regras mudaram em 2018: antes, as classes 1 e 2 recebiam quase sempre AAF, que tem só um gráfico, o de AAF por ano. Por isso, elas quase não aparecem até 2017.</p></div>
+  <section class="inteira"><h2>Estatísticas de cada classe</h2><div class="rolagem"><table class="estatisticas" id="tabela-classes"><thead></thead><tbody></tbody></table></div>
+    <p class="nota">Os tipos de atividade são as letras da norma, de A a H, explicadas acima.</p></section>
+  <div class="inteira"><div class="legenda legenda-pequenos"></div></div>
+  <div class="cartoes" id="cartoes-classes"></div>
+  <div class="parte"><h2>Evolução por tipo de atividade e classe</h2><p>Licenças concedidas em cada ano, com uma linha para cada classe. O ano é o da publicação no Diário Oficial, e não o do pedido, que as nossas fontes não informam para todas as licenças.</p></div>
+  <div class="inteira"><div class="escolher" id="escolher-classes" role="group" aria-label="Classes nos gráficos"></div>
+    <p class="nota">Clique em uma classe para tirá-la ou devolvê-la aos gráficos: sem a classe 2, as menores ficam mais visíveis. Cada gráfico tem a sua própria escala. Estes gráficos seguem os filtros de regional, município e tipo de licença; os de ano, classe e atividade não se aplicam. * Ano ainda incompleto.</p></div>
+  <div id="evolucao"></div>
+</main>
+<footer><div class="largura"><p>Projeto independente, sem vínculo com o Governo de Minas Gerais. Site em teste, sem caráter oficial. Veja em <a href="sobre.html">Sobre</a> de onde vêm os dados e o que ficou de fora.</p></div></footer>
+<div id="dica"></div>
+<script src="dados/listas.js"></script>
+<script src="dados/resumo.js"></script>
+<script src="dados/mapa.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/perfil.js"></script>
+<script src="js/evolucao.js"></script>
+</body>
+</html>

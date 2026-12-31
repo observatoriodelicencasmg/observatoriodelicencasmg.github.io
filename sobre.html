@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Licenças ambientais concedidas em Minas Gerais desde 2015: mapa, gráficos e lista para consulta.">
+<title>Sobre | Observatório de Licenças Ambientais MG</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header>
+  <div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><nav class="principal" aria-label="Páginas"><a href="index.html">Início</a><a href="licencas.html">Lista de licenças</a><a href="sobre.html" aria-current="page">Sobre</a></nav></div>
+  <div class="largura abertura">
+    <h1>Sobre o projeto</h1>
+    <p>O que é este site, de onde vêm os dados e como eles foram trabalhados.</p>
+  </div>
+</header>
+<main class="largura texto">
+  <section><h2>O projeto</h2>
+    <p>As licenças ambientais de Minas Gerais são públicas, mas estão espalhadas: a concessão sai no Diário Oficial, em milhares de edições em PDF, e outras informações ficam em bases separadas do Estado. Este projeto reúne essas informações em um só lugar.</p>
+    <p>Hoje são <b><span data-campo="licencas"></span> licenças</b>, de <span data-campo="processos"></span> processos, publicadas de <span data-campo="primeiro_ano"></span> até <span data-campo="ate"></span>.</p></section>
+  <section><h2>Objetivos</h2><ul>
+    <li>Facilitar a consulta às licenças ambientais concedidas no estado.</li>
+    <li>Mostrar onde, quando e para quais atividades elas foram concedidas.</li>
+    <li>Oferecer dados conferidos, com método e limites explicados, para pesquisa e gestão pública.</li></ul></section>
+  <section><h2>Fontes de dados</h2><div class="rolagem"><table><thead><tr><th>Fonte</th><th>O que traz</th><th>Registros</th><th>Até</th></tr></thead><tbody>
+    <tr><td><a href="https://www.jornalminasgerais.mg.gov.br/">Diário Oficial de Minas Gerais</a></td><td>As concessões publicadas pela área ambiental do Estado. É a referência: só entra no site o que foi publicado nele.</td><td><span data-campo="publicacoes"></span></td><td><span data-campo="ate"></span></td></tr>
+    <tr><td>IDE-Sisema, a base geográfica do Sisema</td><td>Localização, código da atividade, fator locacional e o link para o processo no SLA.</td><td><span data-campo="ide_registros"></span></td><td><span data-campo="ide_ate"></span></td></tr>
+    <tr><td><a href="https://sistemas.meioambiente.mg.gov.br/licenciamento/site/consulta-licenca">Consulta de Decisões</a>, da Semad e da Feam</td><td>Código da atividade, unidade regional e situação da licença.</td><td><span data-campo="feam_registros"></span></td><td><span data-campo="feam_ate"></span></td></tr></tbody></table></div>
+    <p class="nota">Os registros são o total de cada fonte antes da seleção. No diário, incluem <span data-campo="todas_aaf"></span> AAF; na Consulta de Decisões, também pedidos indeferidos e arquivados. Os limites dos municípios são do IBGE.</p></section>
+  <section><h2>Como os dados foram trabalhados</h2><ol>
+    <li><b>Leitura.</b> Um programa lê o texto das edições do Diário Oficial, encontra a parte da área ambiental e separa cada licença concedida.</li>
+    <li><b>Cruzamento.</b> Cada licença é procurada nas outras duas bases pelo número do processo. Só vale quando o município ou a data também combinam, com até <span data-campo="dias"></span> dias de diferença.</li>
+    <li><b>Complemento.</b> A atividade, que o diário não informa em código, vem das outras bases. A classe, a regional e a modalidade do licenciamento (LAC1, LAC2 ou LAT) vêm delas só quando faltam no diário. Se as bases se contradizem sobre a modalidade, ela fica como não informada.</li>
+    <li><b>Seleção.</b> Entram as licenças confirmadas em outra base e as que só estão no diário, mas têm a publicação completa.</li></ol>
+    <p>Quanto as bases concordam com o diário, nas licenças encontradas em ambos:</p>
+    <div class="rolagem"><table><thead><tr><th>Base</th><th>Licenças</th><th>Mesmo município</th><th>Mesma classe</th><th>Até 2 dias de diferença na data</th></tr></thead><tbody data-linhas="concordancia"></tbody></table></div></section>
+  <section><h2>O que entra e o que fica de fora</h2>
+    <p>Das <span data-campo="todas_licencas"></span> licenças encontradas no diário, <span data-campo="confirmadas"></span> foram confirmadas em outra base e <span data-campo="so_no_diario"></span> estão só no diário, com a publicação completa. As outras <span data-campo="em_conferencia"></span> ainda estão em conferência e não aparecem no site:</p>
+    <div class="rolagem"><table><thead><tr><th>Motivo</th><th>Licenças</th></tr></thead><tbody data-linhas="motivos"></tbody></table></div>
+    <p style="margin-top: 14px">Também ficam de fora:</p><ul>
+    <li>as Autorizações Ambientais de Funcionamento (AAF), dadas a empreendimentos de menor impacto até a mudança da norma, que aparecem só em um gráfico complementar, na página inicial;</li>
+    <li>as licenças concedidas pelos municípios;</li>
+    <li>os pedidos negados ou arquivados.</li></ul></section>
+  <section><h2>Como ler os números</h2><ul>
+    <li><b>Cada licença é uma publicação.</b> Um processo pode ter mais de uma.</li>
+    <li><b>Licença concedida não é licença em vigor.</b> Cancelamentos e vencimentos não foram descontados: <span data-campo="canceladas"></span> das licenças aparecem como canceladas na Consulta de Decisões. A ficha de cada processo mostra a situação.</li>
+    <li><b>As regras mudaram em 2018.</b> A Deliberação Normativa Copam 217, de 2017, criou a Licença Ambiental Simplificada (LAS) e mudou as classes. O salto daquele ano não significa que mais empreendimentos passaram a ser controlados: antes, os de menor impacto recebiam AAF. As classes de antes e de depois não são diretamente comparáveis.</li>
+    <li><b>Licenças em mais de um município</b> são <span data-campo="varios_municipios"></span> e contam em cada um deles no mapa.</li>
+    <li><b>Porcentagens</b> consideram só as licenças em que a informação existe. Faltam a atividade em <span data-campo="sem_atividade"></span>, a classe em <span data-campo="sem_classe"></span> e a regional em <span data-campo="sem_regional"></span>.</li>
+    <li><b>Pode haver erros.</b> A leitura é automática e foi conferida por amostras. Para uso oficial, consulte sempre a publicação original.</li></ul></section>
+  <section><h2>Privacidade</h2>
+    <p>O site não mostra CPF nem CNPJ. O nome só aparece quando o titular tem CNPJ identificado nas bases, o que inclui empresas, órgãos públicos e quem registrou a empresa no próprio nome. Nos demais casos, está escrito "Nome não exibido". O link "Ver no SLA" leva ao sistema oficial do Estado, que tem as próprias regras.</p></section>
+  <section><h2>Quem faz e contato</h2>
+    <p>O Observatório de Licenças Ambientais MG é um projeto independente, sem vínculo com o Governo de Minas Gerais nem com os órgãos ambientais. Os dados vêm de fontes públicas, citadas nesta página.</p>
+    <p>Encontrou um erro ou tem uma sugestão? Escreva para <a href="mailto:observatoriodelicencasmg@gmail.com">observatoriodelicencasmg@gmail.com</a> e informe o número do processo.</p></section>
+</main>
+<footer><div class="largura"><p>Projeto independente, sem vínculo com o Governo de Minas Gerais. Site em teste, sem caráter oficial.</p></div></footer>
+<script src="dados/sobre.js"></script>
+<script src="js/sobre.js"></script>
+</body>
+</html>
