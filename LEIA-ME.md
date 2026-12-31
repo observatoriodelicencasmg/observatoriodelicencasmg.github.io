@@ -19,7 +19,7 @@ Cada um define um valor em JavaScript (`const NOME = ...;`), para as páginas ab
 | `listas.js` | `LISTAS` | Início e lista | Nomes de regionais, municípios, atividades, tipos de licença, anos e a data de atualização. Os outros arquivos guardam só a posição nessas listas |
 | `resumo.js` | `RESUMO` | Início | Contagens já agrupadas de licenças e de AAF |
 | `mapa.js` | `MAPA` | Início | Contorno dos municípios, em SVG |
-| `licencas.js` | `LICENCAS` | Lista | Uma linha por licença, com os nomes das colunas |
+| `licencas.js` | `LICENCAS` | Lista | Uma linha por licença. As edições do diário vêm como posição em `edicoes`, página e código |
 | `sobre.js` | `SOBRE` | Sobre | `campos` preenche os lugares com `data-campo`; `linhas`, as tabelas com `data-linhas` |
 
 Os dados não têm CPF nem CNPJ. O nome só vai quando o titular tem CNPJ identificado; nos demais casos, sai "Nome não exibido".

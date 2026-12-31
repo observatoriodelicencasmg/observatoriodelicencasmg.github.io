@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+<div class="barra"><div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><div class="navegar"><button type="button" id="abrir-menu" aria-label="Menu" aria-expanded="false" aria-controls="paginas"><i></i><i></i><i></i></button>
+  <nav id="paginas" aria-label="Páginas"><a href="index.html">Início</a><a href="licencas.html" aria-current="page">Lista de licenças</a><a href="sobre.html">Sobre</a></nav></div></div></div>
 <header>
-  <div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><nav class="principal" aria-label="Páginas"><a href="index.html">Início</a><a href="licencas.html" aria-current="page">Lista de licenças</a><a href="sobre.html">Sobre</a></nav></div>
   <div class="largura abertura">
     <h1 id="titulo">Lista de licenças</h1>
     <p id="subtitulo">Procure por processo, empresa ou município, ou use os filtros. Clique no número do processo para abrir a ficha em outra janela.</p>
@@ -36,6 +37,7 @@
 </div>
 <main class="largura" id="processo" hidden></main>
 <footer><div class="largura"><p>Projeto independente, sem vínculo com o Governo de Minas Gerais. Site em teste, sem caráter oficial. Veja em <a href="sobre.html">Sobre</a> de onde vêm os dados e o que ficou de fora.</p></div></footer>
+<script src="js/menu.js"></script>
 <script src="dados/listas.js"></script>
 <script src="dados/licencas.js"></script>
 <script src="js/comum.js"></script>

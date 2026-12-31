@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+<div class="barra"><div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><div class="navegar"><button type="button" id="abrir-menu" aria-label="Menu" aria-expanded="false" aria-controls="paginas"><i></i><i></i><i></i></button>
+  <nav id="paginas" aria-label="Páginas"><a href="index.html" aria-current="page">Início</a><a href="licencas.html">Lista de licenças</a><a href="sobre.html">Sobre</a></nav></div></div></div>
 <header>
-  <div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><nav class="principal" aria-label="Páginas"><a href="index.html" aria-current="page">Início</a><a href="licencas.html">Lista de licenças</a><a href="sobre.html">Sobre</a></nav></div>
   <div class="largura abertura">
     <h1 id="resumo" aria-live="polite"></h1>
     <p>Licenças concedidas e publicadas no Diário Oficial até <span id="ate"></span>, conferidas com as bases do Sisema.</p>
@@ -53,15 +54,17 @@
   <div class="parte"><h2>Por tipo de atividade</h2><p>A norma estadual (DN Copam 217, de 2017) divide as atividades em oito tipos, de A a H. Aqui, o tipo F inclui os postos de combustíveis e o transporte de produtos perigosos, que aparecem separados na parte de cima.</p></div>
   <section class="inteira"><h2>Estatísticas de cada tipo</h2><div class="rolagem"><table class="estatisticas" id="tabela-tipos"><thead></thead><tbody></tbody></table></div>
     <p class="nota">Entre parênteses, a parte das licenças daquele tipo. As porcentagens consideram só as licenças em que a informação existe, menos a da regional, que conta também as sem regional identificada.</p></section>
-  <div class="inteira"><div class="legenda legenda-pequenos"></div><p class="nota">Licenças por município, na mesma escala em todos os mapas. Nos gráficos por ano, a altura é relativa ao maior ano de cada cartão, que traz o número.</p></div>
-  <div class="cartoes" id="cartoes-tipos"></div>
+  <div class="inteira"><div class="legenda legenda-pequenos"></div><p class="nota">Licenças por município, na mesma escala em todos os mapas. Clique em uma letra para trocar o tipo de atividade. No gráfico por ano, a altura é relativa ao maior ano, que traz o número.</p></div>
+  <div class="inteira escolher-mapa" id="escolher-tipo" role="group" aria-label="Tipo de atividade do mapa"></div>
+  <div class="inteira cartao" id="cartoes-tipos" aria-live="polite"></div>
   <section class="inteira"><div class="cabeca"><h2>Tipo e classe juntos</h2><div class="alternar" id="alternar-soma"><button type="button" data-por="tipo">Classes em cada tipo</button><button type="button" data-por="classe">Tipos em cada classe</button></div></div>
     <div class="rolagem"><table class="quadro" id="combinacao"><thead></thead><tbody></tbody></table></div><p class="nota" id="nota-combinacao"></p></section>
   <div class="parte"><h2>Por classe</h2><p>A classe vai de 1 a 6 e define a exigência do licenciamento. As regras mudaram em 2018: antes, as classes 1 e 2 recebiam quase sempre AAF, que tem só um gráfico, o de AAF por ano. Por isso, elas quase não aparecem até 2017.</p></div>
   <section class="inteira"><h2>Estatísticas de cada classe</h2><div class="rolagem"><table class="estatisticas" id="tabela-classes"><thead></thead><tbody></tbody></table></div>
     <p class="nota">Os tipos de atividade são as letras da norma, de A a H, explicadas acima.</p></section>
-  <div class="inteira"><div class="legenda legenda-pequenos"></div></div>
-  <div class="cartoes" id="cartoes-classes"></div>
+  <div class="inteira"><div class="legenda legenda-pequenos"></div><p class="nota">Clique em uma classe para trocar o mapa.</p></div>
+  <div class="inteira escolher-mapa" id="escolher-classe" role="group" aria-label="Classe do mapa"></div>
+  <div class="inteira cartao" id="cartoes-classes" aria-live="polite"></div>
   <div class="parte"><h2>Evolução por tipo de atividade e classe</h2><p>Licenças concedidas em cada ano, com uma linha para cada classe. O ano é o da publicação no Diário Oficial, e não o do pedido, que as nossas fontes não informam para todas as licenças.</p></div>
   <div class="inteira"><div class="escolher" id="escolher-classes" role="group" aria-label="Classes nos gráficos"></div>
     <p class="nota">Clique em uma classe para tirá-la ou devolvê-la aos gráficos: sem a classe 2, as menores ficam mais visíveis. Cada gráfico tem a sua própria escala. Estes gráficos seguem os filtros de regional, município e tipo de licença; os de ano, classe e atividade não se aplicam. * Ano ainda incompleto.</p></div>
@@ -69,6 +72,7 @@
 </main>
 <footer><div class="largura"><p>Projeto independente, sem vínculo com o Governo de Minas Gerais. Site em teste, sem caráter oficial. Veja em <a href="sobre.html">Sobre</a> de onde vêm os dados e o que ficou de fora.</p></div></footer>
 <div id="dica"></div>
+<script src="js/menu.js"></script>
 <script src="dados/listas.js"></script>
 <script src="dados/resumo.js"></script>
 <script src="dados/mapa.js"></script>

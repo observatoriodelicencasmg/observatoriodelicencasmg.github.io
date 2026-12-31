@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+<div class="barra"><div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><div class="navegar"><button type="button" id="abrir-menu" aria-label="Menu" aria-expanded="false" aria-controls="paginas"><i></i><i></i><i></i></button>
+  <nav id="paginas" aria-label="Páginas"><a href="index.html">Início</a><a href="licencas.html">Lista de licenças</a><a href="sobre.html" aria-current="page">Sobre</a></nav></div></div></div>
 <header>
-  <div class="largura menu"><strong>Observatório de Licenças Ambientais MG</strong><nav class="principal" aria-label="Páginas"><a href="index.html">Início</a><a href="licencas.html">Lista de licenças</a><a href="sobre.html" aria-current="page">Sobre</a></nav></div>
   <div class="largura abertura">
     <h1>Sobre o projeto</h1>
     <p>O que é este site, de onde vêm os dados e como eles foram trabalhados.</p>
@@ -36,6 +37,27 @@
     <li><b>Seleção.</b> Entram as licenças confirmadas em outra base e as que só estão no diário, mas têm a publicação completa.</li></ol>
     <p>Quanto as bases concordam com o diário, nas licenças encontradas em ambos:</p>
     <div class="rolagem"><table><thead><tr><th>Base</th><th>Licenças</th><th>Mesmo município</th><th>Mesma classe</th><th>Até 2 dias de diferença na data</th></tr></thead><tbody data-linhas="concordancia"></tbody></table></div></section>
+  <section><h2>Por que cruzar bases diferentes</h2>
+    <p>Nenhuma base pública conta a história inteira. O Diário Oficial mostra que a licença foi concedida, mas informa pouco sobre ela. As outras duas têm mais detalhes, mas não têm todas as licenças. Cruzar as três permite completar o que falta e conferir uma com a outra.</p>
+    <p>As escolhas que fizemos:</p><ul>
+    <li><b>O diário é o ponto de partida.</b> É onde a concessão é publicada oficialmente e a única das três fontes que cobre todo o período desde 2015.</li>
+    <li><b>O número do processo liga as bases.</b> Nomes mudam de grafia e empresas trocam de dono; o número é o dado mais estável. Como ele também pode ter erro de digitação, exigimos que o município ou a data combinem.</li>
+    <li><b>Quando as bases discordam, vale o diário.</b> As outras só preenchem o que ele não informa.</li>
+    <li><b>O que falta continua em branco.</b> Não estimamos classe, atividade nem localização.</li>
+    <li><b>Todas as edições aparecem.</b> Se um processo saiu mais de uma vez no diário, a ficha lista cada publicação, com link para o jornal.</li></ul></section>
+  <section><h2>No que as bases são diferentes</h2>
+    <div class="rolagem"><table><thead><tr><th>Base</th><th>Ponto forte</th><th>Limite</th></tr></thead><tbody>
+    <tr><td>Diário Oficial</td><td>Tem o ato oficial, com edição e página, desde 2015.</td><td>É texto corrido, sem padrão. Quase nunca traz o CNPJ, muitas vezes omite a classe e não informa o código da atividade. A leitura automática pode errar.</td></tr>
+    <tr><td>Consulta de Decisões</td><td>Traz a atividade, a classe e o resultado do processo, inclusive cancelamentos.</td><td>Quase não tem licenças de 2015. Esconde parte dos nomes e do CNPJ. Não informa quando um registro foi alterado.</td></tr>
+    <tr><td>IDE-Sisema</td><td>É a única com a localização no mapa e o link para o processo.</td><td>Tem menos licenças que o diário em todos os anos; em 2018, menos da metade. A data é a da emissão, e não a da publicação.</td></tr></tbody></table></div>
+    <p style="margin-top: 14px">Licenças concedidas em cada base, por ano:</p>
+    <div class="rolagem"><table><thead><tr><th>Ano</th><th>Diário Oficial</th><th>Consulta de Decisões</th><th>IDE-Sisema</th></tr></thead><tbody data-linhas="bases_por_ano"></tbody></table></div>
+    <p class="nota">Sem as AAF e sem os pedidos negados ou arquivados. A coluna do diário inclui as licenças que ainda estão em conferência. O ano mais recente está incompleto, e cada base é atualizada em um ritmo.</p>
+    <p style="margin-top: 14px">O que isso significa para quem consulta:</p><ul>
+    <li><b>Totais próximos não provam que as licenças são as mesmas.</b> Por isso, cada uma foi comparada individualmente.</li>
+    <li><b>Há licenças que não estão aqui.</b> Encontramos <span data-campo="sem_par"></span> nas outras bases sem correspondência segura no diário. Parte pode ser falha da nossa leitura; parte já pode estar na lista com outro número.</li>
+    <li><b>Os detalhes dependem da outra base.</b> Uma licença que está só no diário aparece sem a atividade e, muitas vezes, sem a classe.</li>
+    <li><b>A concordância não é prova independente.</b> As bases são do próprio Estado, e uma pode ter sido preenchida a partir da outra.</li></ul></section>
   <section><h2>O que entra e o que fica de fora</h2>
     <p>Das <span data-campo="todas_licencas"></span> licenças encontradas no diário, <span data-campo="confirmadas"></span> foram confirmadas em outra base e <span data-campo="so_no_diario"></span> estão só no diário, com a publicação completa. As outras <span data-campo="em_conferencia"></span> ainda estão em conferência e não aparecem no site:</p>
     <div class="rolagem"><table><thead><tr><th>Motivo</th><th>Licenças</th></tr></thead><tbody data-linhas="motivos"></tbody></table></div>
@@ -57,6 +79,7 @@
     <p>Encontrou um erro ou tem uma sugestão? Escreva para <a href="mailto:observatoriodelicencasmg@gmail.com">observatoriodelicencasmg@gmail.com</a> e informe o número do processo.</p></section>
 </main>
 <footer><div class="largura"><p>Projeto independente, sem vínculo com o Governo de Minas Gerais. Site em teste, sem caráter oficial.</p></div></footer>
+<script src="js/menu.js"></script>
 <script src="dados/sobre.js"></script>
 <script src="js/sobre.js"></script>
 </body>
