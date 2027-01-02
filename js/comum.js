@@ -65,5 +65,11 @@ function comDica(no, texto) {
     dica.style.left = Math.min(e.clientX + 12, innerWidth - dica.offsetWidth - 8) + "px";
     dica.style.top = e.clientY + 14 + "px";
   };
-  no.onmouseleave = () => { el("dica").style.display = "none"; };
+  no.onmouseleave = esconderDica;
 }
+function esconderDica() { if (el("dica")) el("dica").style.display = "none"; }
+// Em tela de toque, ou quando o clique redesenha o gráfico, o navegador não avisa que o cursor saiu
+document.addEventListener("pointerdown", esconderDica, true);
+document.addEventListener("scroll", esconderDica, {capture: true, passive: true});
+document.addEventListener("click", e => { if (!e.target.isConnected || e.target.closest("button")) esconderDica(); });
+addEventListener("blur", esconderDica);
